@@ -13,29 +13,26 @@ only then offers to install it.
 - **Public key:** `~/.tauri/lexicon-updater.key.pub`, mirrored into
   `src-tauri/tauri.conf.json` under `plugins.updater.pubkey`. Public by design.
 
-## GitHub secrets you need (one-time)
+## The key stays on this Mac
 
-In the repo settings → *Secrets and variables* → *Actions*, add:
-
-| Name                                 | Value                                                   |
-|--------------------------------------|---------------------------------------------------------|
-| `TAURI_SIGNING_PRIVATE_KEY`          | The full contents of `~/.tauri/lexicon-updater.key`.    |
-| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | The password you set when generating the key (empty if none). |
-
-Without these, the release workflow still builds installers, but the `.sig`
-files (and therefore `latest.json`) come out empty and the installed app
-can't verify updates.
+The private key is never stored on GitHub, not even as an encrypted Actions secret.
+The repo is public, so every release is built and signed locally.
 
 ## Release flow
 
 1. Bump `package.json` version and add a `## X.Y.Z` section to `CHANGELOG.md`.
-2. `git tag vX.Y.Z && git push --tags`.
-3. CI builds macOS universal + Windows x64, signs the updater artifacts with
-   the secret key, generates `latest.json`, and creates a **draft** release
-   with everything attached.
-4. Open the draft on GitHub, review it, press **Publish**. The moment you do,
-   `releases/latest/download/latest.json` starts returning the new manifest
-   and installed apps will see the update on their next launch.
+   Commit and push to `main`.
+2. Run `scripts/release-mac.sh` (`DRY_RUN=1` first to build and check without publishing).
+   It runs the tests, builds an Apple Silicon `.app` and `.dmg`, signs the updater
+   bundle with the local key, refuses to continue if any staged file contains key
+   material or your home path, writes `latest.json` and `SHA256SUMS.txt`, then tags
+   and publishes the GitHub release.
+3. Installed apps see `releases/latest/download/latest.json` and offer the update on
+   their next launch.
+
+Releases are Apple Silicon only: Homebrew's Rust can't cross-compile for Intel, and
+Windows can't be built on a Mac. The "Build check" workflow on the Actions tab still
+does an unsigned test build of both.
 
 ## The first-install-after-updater-was-added caveat
 
@@ -50,6 +47,5 @@ If the private key is ever leaked:
 
 1. Generate a new one: `npx tauri signer generate -w ~/.tauri/lexicon-updater.key --force`.
 2. Replace `plugins.updater.pubkey` in `tauri.conf.json` with the new `.pub`.
-3. Replace both GitHub secrets.
 4. Ship a new release. Installs on the old key can't verify this release, so
    they'll need a manual reinstall from the GitHub release page.
