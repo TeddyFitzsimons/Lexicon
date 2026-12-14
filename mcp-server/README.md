@@ -33,7 +33,7 @@ That produces `dist/index.js`, the executable server.
 From anywhere in a terminal:
 
 ```bash
-claude mcp add lexicon --scope user -- node /Users/teddyfitzsimons/Developer/Lexicon/mcp-server/dist/index.js
+claude mcp add lexicon --scope user -- node /path/to/Lexicon/mcp-server/dist/index.js
 ```
 
 Then in any Claude Code session: ask it to "add the word *ineffable* to my
