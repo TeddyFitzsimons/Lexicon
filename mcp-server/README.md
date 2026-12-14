@@ -25,7 +25,9 @@ That produces `dist/index.js`, the executable server.
 |---------------|-------------------------------------------------------------------|
 | `list_words`  | Returns id, term, definition, and part of speech for each entry.  |
 | `search_words`| Case-insensitive search over term, definition, and example.       |
-| `add_word`    | Appends a word (term, definition, partOfSpeech, optional example).|
+| `add_word`    | Adds a full entry: IPA pronunciation (readable respelling derived with the app's own converter), numbered definitions with lettered subdefinitions, and examples, synonyms, antonyms and related forms per meaning. |
+| `update_word` | Changes an existing word; only the fields passed change. |
+| `get_word`    | Returns one word in full. |
 | `delete_word` | Removes a word by id or exact term.                               |
 
 ## Connect to Claude Code

@@ -1,6 +1,6 @@
 {
   "name": "lexicon-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "MCP server that lets AI tools read and add words to your local Lexicon vocabulary.",
   "type": "module",
@@ -8,7 +8,7 @@
     "lexicon-mcp": "dist/index.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "cp ../src/lib/ipa.ts src/ipa.gen.ts && tsc",
     "start": "node dist/index.js"
   },
   "dependencies": {
