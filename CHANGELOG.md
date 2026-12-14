@@ -2,6 +2,13 @@
 
 Each `## <version>` section becomes the notes of the matching GitHub release.
 
+## 2.3.1
+
+First public release with auto-updates (2.3.0 was tagged but never released). Includes everything listed under 2.3.0, plus:
+
+- Security: updated Rust dependencies (serde_json, url, cookie, chrono) to patched versions.
+- Removed two outdated tests left over from the old definition format.
+
 ## 2.3.0
 
 - **Auto-updates.** Lexicon now checks for a newer, signed build on launch and offers to install it. Updates are verified against a public key baked into the app, so only builds signed by the real private key can install. Your words, favorites, activity and streaks are kept.
